@@ -1,0 +1,733 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'EditorialToday';
+  src: url('/fonts/EditorialToday-Regular.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'AlteHaasGrotesk';
+  src: url('/fonts/AlteHaasGroteskRegular.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Your CSS Variables */
+@layer base {
+  :root {
+    --font-ibm-plex-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --font-fk-grotesk-neue: "fkGroteskNeue";
+    --font-claude-response: "anthropicSerif","anthropicSerif Fallback",Georgia,"Times New Roman",Times,serif;
+    --font-jetbrains: "jetbrains", "jetbrains Fallback", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    --pplx-sans: "pplxSans";
+    --pplx-mono: "pplxSansMono";
+    --pplx-serif: "pplxSerif";
+    --pplx-answer: var(--pplx-serif);
+    --pplx-ja-sans: "Hiragino Sans", "Yu Gothic", "Meiryo";
+    --pplx-ja-serif: "Hiragino Mincho ProN", "Yu Mincho";
+    --pplx-zh-hans-sans: "PingFang SC", "Microsoft YaHei";
+    --pplx-zh-hans-serif: "Songti SC", "SimSun";
+    --pplx-zh-hant-sans: "PingFang TC", "Microsoft JhengHei";
+    --pplx-zh-hant-serif: "Songti TC", "PMingLiU";
+    --pplx-zh-hk-sans: "PingFang HK", "Microsoft JhengHei";
+    --pplx-zh-hk-serif: "Songti TC", "MingLiU_HKSCS";
+    --pplx-zh-mo-sans: "PingFang MO", "Microsoft JhengHei";
+    --pplx-zh-mo-serif: "Songti TC", "PMingLiU";
+    --pplx-ko-sans: "Apple SD Gothic Neo", "Malgun Gothic";
+    --pplx-ko-serif: "AppleMyungjo", "Batang";
+    --pplx-cjk-sans: var(--pplx-ja-sans), var(--pplx-zh-hans-sans), var(--pplx-zh-hant-sans), var(--pplx-zh-hk-sans), var(--pplx-zh-mo-sans), var(--pplx-ko-sans);
+    --pplx-cjk-serif: var(--pplx-ja-serif), var(--pplx-zh-hans-serif), var(--pplx-zh-hant-serif), var(--pplx-zh-hk-serif), var(--pplx-zh-mo-serif), var(--pplx-ko-serif);
+    --pale-yellow-50: 99.62% .004 106.47;
+    --pale-yellow-100: 99.02% .004 106.47;
+    --pale-yellow-200: 96.28% .007 106.52;
+    --pale-yellow-300: 0.3039% 0.04 213.68;
+    --pale-yellow-600: 88.28% .012 106.65;
+    --pale-yellow-800: 68.98% .027 109.55;
+    --background: 48 33.33% 97.1%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 96.1%;
+    --card-foreground: 0 0% 45.1%;
+    --border-default: 0 0% 5.1% / 10.2%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 60 2.6% 7.6%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 100%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 0% / 10.2%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 89.8%;
+    --radius: 0.5rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --accent-blue: 210 100% 97%;
+    --accent-blue-foreground: 210 100% 50%;
+    --accent-blue-border: 210 100% 90%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: : 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    --scrollbar-bubble-background: 0 0% 0% / 5.2%;
+    --snippet-header-token: 30 15% 97%;
+    --snippet-background: 0 0% 100%;
+    --snippet-border-token: 0 0% 1.96% / 5.88%;
+    --super-clr: 185.66 60.31% 48.47%;
+    --throne-card-bg: 0 0.77% 100%;
+    --theme-user-msg-bg: 0 0% 90.69%;
+    --text-secondary: 0 0% 36.47%;
+    --text-hover: 0 0% 0%;
+    --tw-bg-opacity: 1;
+    --bg-000: 0 0% 100%;
+    --bg-100: 48 33.3% 97.1%;
+    --bg-200: 53 28.6% 94.5%;
+    --bg-300: 48 25% 92.2%;
+    --bg-400: 50 20.7% 88.6%;
+    --bg-500: 50 20.7% 88.6%;
+    --text-000: 60 2.6% 7.6%;
+    --text-100: 60 2.6% 7.6%;
+    --text-200: 60 2.5% 23.3%;
+    --text-300: 60 2.5% 23.3%;
+    --text-400: 51 3.1% 43.7%;
+    --text-500: 51 3.1% 43.7%;
+
+    --pale-yellow-50: 99.62% .004 106.47;
+    --pale-yellow-100: 99.02% .004 106.47;
+    --pale-yellow-200: 96.28% .007 106.52;
+    --pale-yellow-300: 92.96% .007 106.53;
+    --pale-yellow-600: 88.28% .012 106.65;
+    --pale-yellow-800: 68.98% .027 109.55;
+    --pale-teal-100: 96.95% .014 196.93;
+    --mint-50: 98.85% .012 170.28;
+    --mint-150: 93.8% .015 171.04;
+    --pale-cyan-50: 49.33% .019 171.99;
+    --pale-cyan-150: 34.26% .003 197.03;
+    --pale-cyan-200: 30.32% .003 197.01;
+    --pale-cyan-300: 24.57% .003 196.96;
+    --pale-cyan-400: 21.67% .002 197.04;
+    --pale-blue-100: 36.61% .003 228.87;
+    --pale-blue-200: 30.39% .04 213.68;
+    --red-100: 53.47% .151 25.99;
+    --red-200: 51.83% .168 21.78;
+    --hydra-150: 94.94% .033 208.37;
+    --hydra-350: 71.92% .112 205.51;
+    --hydra-450: 55.27% .086 208.61;
+    --hydra-550: 39.71% .062 207.67;
+    --astra-450: 77.92% .012 71.87;
+    --astra-750: 27.99% .014 76.29;
+    --astra-800: 20.19% .011 80.54;
+    --umbra-150: 84.32% .008 207.14;
+    --umbra-250: 70.09% .007 197;
+    --umbra-350: 58.21% .006 196.99;
+    --terra-150: 91.23% .05 48.15;
+    --terra-350: 70.73% .133 38.31;
+    --terra-450: 52.75% .13 37.37;
+    --terra-550: 43.01% .108 37.17;
+    --jenova-150: 93.28% .038 357.01;
+    --jenova-250: 84.44% .092 .32;
+    --jenova-450: 49.39% .109 9.38;
+    --jenova-550: 34.35% .079 9.21;
+    --rosa-150: 88.55% .06 28.44;
+    --rosa-350: 68.18% .207 22.93;
+    --rosa-450: 51.72% .199 21.85;
+    --rosa-550: 39.55% .16 22.99;
+    --costa-150: 93.76% .048 72.24;
+    --costa-300: 80.62% .151 67.71;
+    --costa-350: 73.83% .169 62.71;
+    --costa-400: 65.87% .163 54.96;
+    --costa-500: 51.37% .155 42.1;
+    --altana-150: 95% .083 95.76;
+    --altana-350: 80.51% .151 81.42;
+    --altana-400: 71.97% .149 81.37;
+    --altana-450: 61.87% .129 77.72;
+    --altana-500: 51.11% .109 73.59;
+    --dalmasca-150: 95.74% .076 97.14;
+    --dalmasca-300: 83.9% .132 96.6;
+    --dalmasca-400: 69.87% .123 97.59;
+    --dalmasca-550: 47.82% .091 97.9;
+    --gridania-150: 95.46% .037 105.4;
+    --gridania-350: 75.63% .107 109.92;
+    --gridania-450: 60.17% .065 108.2;
+    --gridania-550: 42.28% .047 108.27;
+    --limsa-150: 94.36% .042 217.16;
+    --limsa-350: 73.11% .113 232.51;
+    --limsa-450: 53.86% .101 231.01;
+    --limsa-550: 36.01% .071 232.13;
+    --kuja-150: 94.87% .046 325.93;
+    --kuja-350: 72.5% .119 316.63;
+    --kuja-450: 54.3% .097 316.69;
+    --kuja-550: 38% .079 316.84;
+    --cool-carbuncle-0: 68.25% .072 206.25;
+    --cool-carbuncle-500: 55.25% .085 207.66;
+    --cool-ifrit-300: 72.01% .178 11.8;
+    --cool-ifrit-600: 49.18% .143 16.18;
+    --cool-phoenix-300: 72.82% .166 39.4;
+    --cool-phoenix-600: 49.02% .107 45.28;
+    --cool-garuda-300: 69.92% .166 144.58;
+    --cool-garuda-600: 45.93% .133 145.32;
+    --cool-astra-0: 100% 0 0;
+    --cool-astra-200: 98.09% .003 228.78;
+    --cool-astra-300: 95.99% .003 228.79;
+    --cool-astra-400: 93.91% .003 247.86;
+    --cool-astra-700: 88.16% .005 258.33;
+    --cool-astra-1000: 29.92% .025 284.78;
+    --cool-astra-2000: 22.82% .047 83.09;
+    --cool-umbra-0: 0% 0 0;
+    --cool-umbra-100: 18.81% .006 285.81;
+    --cool-umbra-200: 20.59% .006 285.87;
+    --cool-umbra-300: 22.77% .006 285.93;
+    --cool-umbra-400: 24.9% .006 285.99;
+    --cool-umbra-1000: 88.43% .01 286.2;
+    --neutral-carbuncle-0: 68.25% .072 206.25;
+    --neutral-carbuncle-500: 55.25% .085 207.66;
+    --neutral-ifrit-300: 72.01% .178 11.8;
+    --neutral-ifrit-600: 49.18% .143 16.18;
+    --neutral-phoenix-300: 72.82% .166 39.4;
+    --neutral-phoenix-600: 49.02% .107 45.28;
+    --neutral-garuda-300: 69.92% .166 144.58;
+    --neutral-garuda-600: 45.93% .133 145.32;
+    --neutral-astra-0: 100% 0 0;
+    --neutral-astra-100: 99.4% 0 0;
+    --neutral-astra-200: 98.81% 0 0;
+    --neutral-astra-300: 96.72% 0 0;
+    --neutral-astra-400: 94.61% 0 0;
+    --neutral-astra-700: 88.53% 0 0;
+    --neutral-astra-1000: 26.86% 0 0;
+    --neutral-astra-2000: 22.82% .047 83.09;
+    --neutral-umbra-0: 0% 0 0;
+    --neutral-umbra-100: 18.67% 0 0;
+    --neutral-umbra-200: 20.46% 0 0;
+    --neutral-umbra-300: 22.64% 0 0;
+    --neutral-umbra-400: 24.78% 0 0;
+    --neutral-umbra-1000: 94.61% 0 0;
+    --warm-carbuncle-0: 68.25% .072 206.25;
+    --warm-carbuncle-500: 55.25% .085 207.66;
+    --warm-ifrit-300: 72.01% .178 11.8;
+    --warm-ifrit-600: 49.18% .143 16.18;
+    --warm-phoenix-300: 72.82% .166 39.4;
+    --warm-phoenix-600: 49.02% .107 45.28;
+    --warm-garuda-300: 69.92% .166 144.58;
+    --warm-garuda-600: 45.93% .133 145.32;
+    --warm-astra-0: 100% 0 0;
+    --warm-astra-100: 98.93% .003 48.72;
+    --warm-astra-200: 97.98% .005 78.3;
+    --warm-astra-300: 95.63% .006 75.41;
+    --warm-astra-400: 93.5% .007 80.72;
+    --warm-astra-700: 87.11% .011 81.79;
+    --warm-astra-1000: 26.42% .013 93.9;
+    --warm-astra-2000: 22.82% .047 83.09;
+    --warm-umbra-0: 0% 0 0;
+    --warm-umbra-100: 20.09% .003 67.68;
+    --warm-umbra-200: 23.15% .002 67.7;
+    --warm-umbra-300: 25.68% .002 67.72;
+    --warm-umbra-400: 28.16% .002 67.73;
+    --warm-umbra-1000: 87.35% .002 67.8;
+
+
+    --light-offset-color: var(--pale-yellow-200);
+    --offset-color: var(--light-offset-color);
+    --light-background-base-color: var(--pale-yellow-100);
+    --background-base-color: var(--light-background-base-color);
+
+    --foreground-color: var(--light-foreground-color);
+    --light-foreground-color: var(--pale-blue-200);
+
+    --light-background-subtler-color: var(--pale-yellow-800) / .1;
+    --background-subtler-color: var(--light-background-subtler-color);
+
+    --light-background-subtle-color: var(--pale-yellow-800) / .2;
+    --background-subtle-color: var(--light-background-subtle-color);
+
+    --foreground-quiet-color: var(--light-foreground-quiet-color);
+    --light-foreground-quiet-color: var(--light-foreground-color);
+    --light-foreground-color: var(--warm-astra-1000) / .65;
+
+    --foreground-quiter-color: var(--light-foreground-quiter-clr);
+    --light-foreground-quiter-clr: var(--warm-astra-1000) / .4;
+
+    --light-raised-background: var(--warm-astra-100);
+    --raised-background: var(--light-raised-background);
+
+    --light-foreground-inverse-color: var(--warm-astra-100);
+    --foreground-inverse-color: var(--light-foreground-inverse-color);
+
+    --light-foreground-subtlest-color: var(--warm-astra-1000) / .07;
+    --foreground-subtlest-color: var(--light-foreground-subtlest-color);
+
+    --button-color: var(--light-button-color);
+    --light-button-color: var(--warm-astra-1000);
+
+    --light-main-text-clr: var(--warm-astra-1000);
+    --main-text-clr: var(--light-main-text-clr);
+
+  }
+
+  /* Dark Mode - Mobile First (Pure Black) */
+  .dark {
+    --background: 21.67% .002 197.04;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 14.9%;
+    --card-foreground: 0 0% 63.9%;
+    --foreground-color-lv: 344.79 13.91% 91.34%;
+    --border-default: 0 0% 100% / 14.9%;
+    --hexa-tone-bg-l1: 185.66 60.31% 48.47% / 5%;
+    --header-dark-bg: oklch(21.67% 0.002 197.04);
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 12.94%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground01: 0 0% 98%;
+    --border: 0 0% 100% / 10.2%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 14.9%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --accent-blue: 210 100% 10%;
+    --accent-blue-foreground: 210 100% 80%;
+    --accent-blue-border: 210 100% 25%;
+    --sidebar-background: 0 0% 9.41%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    --scrollbar-bubble-background: 0 0% 100% / 4%;
+    --snippet-header-token: 0 0% 11%;
+    --snippet-background: 0 0% 2%;
+    --snippet-border-token: 0 0% 99% / 8%;
+    --super-clr: 185.66 60.31% 48.47%;
+    --throne-card-bg: 344.77 0% 0%;
+    --theme-user-msg-bg: 0 0% 18.43%;
+    --text-secondary: 0 0% 95.29%;
+    --text-clr-phase1: 0 0% 36.47%;
+    --text-hover: 0 0% 100%;
+    --tw-bg-opacity: 1;
+    --text-000: 48 33.3% 97.1%;
+    --text-100: 48 33.3% 97.1%;
+    --text-200: 50 9% 73.7%;
+    --text-300: 50 9% 73.7%;
+    --text-400: 48 4.8% 59.2%;
+    --text-500: 48 4.8% 59.2%;
+    --pale-yellow-50: 99.62% .004 106.47;
+    --pale-yellow-100: 99.02% .004 106.47;
+    --pale-yellow-200: 96.28% .007 106.52;
+    --pale-yellow-300: 92.96% .007 106.53;
+    --pale-yellow-600: 88.28% .012 106.65;
+    --pale-yellow-800: 68.98% .027 109.55;
+    --pale-teal-100: 96.95% .014 196.93;
+    --mint-50: 98.85% .012 170.28;
+    --mint-150: 93.8% .015 171.04;
+    --pale-cyan-50: 49.33% .019 171.99;
+    --pale-cyan-150: 34.26% .003 197.03;
+    --pale-cyan-200: 30.32% .003 197.01;
+    --pale-cyan-300: 24.57% .003 196.96;
+    --pale-cyan-400: 21.67% .002 197.04;
+    --pale-blue-100: 36.61% .003 228.87;
+    --pale-blue-200: 30.39% .04 213.68;
+    --red-100: 53.47% .151 25.99;
+    --red-200: 51.83% .168 21.78;
+    --hydra-150: 94.94% .033 208.37;
+    --hydra-350: 71.92% .112 205.51;
+    --hydra-450: 55.27% .086 208.61;
+    --hydra-550: 39.71% .062 207.67;
+    --astra-450: 77.92% .012 71.87;
+    --astra-750: 27.99% .014 76.29;
+    --astra-800: 20.19% .011 80.54;
+    --umbra-150: 84.32% .008 207.14;
+    --umbra-250: 70.09% .007 197;
+    --umbra-350: 58.21% .006 196.99;
+    --terra-150: 91.23% .05 48.15;
+    --terra-350: 70.73% .133 38.31;
+    --terra-450: 52.75% .13 37.37;
+    --terra-550: 43.01% .108 37.17;
+    --jenova-150: 93.28% .038 357.01;
+    --jenova-250: 84.44% .092 .32;
+    --jenova-450: 49.39% .109 9.38;
+    --jenova-550: 34.35% .079 9.21;
+    --rosa-150: 88.55% .06 28.44;
+    --rosa-350: 68.18% .207 22.93;
+    --rosa-450: 51.72% .199 21.85;
+    --rosa-550: 39.55% .16 22.99;
+    --costa-150: 93.76% .048 72.24;
+    --costa-300: 80.62% .151 67.71;
+    --costa-350: 73.83% .169 62.71;
+    --costa-400: 65.87% .163 54.96;
+    --costa-500: 51.37% .155 42.1;
+    --altana-150: 95% .083 95.76;
+    --altana-350: 80.51% .151 81.42;
+    --altana-400: 71.97% .149 81.37;
+    --altana-450: 61.87% .129 77.72;
+    --altana-500: 51.11% .109 73.59;
+    --dalmasca-150: 95.74% .076 97.14;
+    --dalmasca-300: 83.9% .132 96.6;
+    --dalmasca-400: 69.87% .123 97.59;
+    --dalmasca-550: 47.82% .091 97.9;
+    --gridania-150: 95.46% .037 105.4;
+    --gridania-350: 75.63% .107 109.92;
+    --gridania-450: 60.17% .065 108.2;
+    --gridania-550: 42.28% .047 108.27;
+    --limsa-150: 94.36% .042 217.16;
+    --limsa-350: 73.11% .113 232.51;
+    --limsa-450: 53.86% .101 231.01;
+    --limsa-550: 36.01% .071 232.13;
+    --kuja-150: 94.87% .046 325.93;
+    --kuja-350: 72.5% .119 316.63;
+    --kuja-450: 54.3% .097 316.69;
+    --kuja-550: 38% .079 316.84;
+    --cool-carbuncle-0: 68.25% .072 206.25;
+    --cool-carbuncle-500: 55.25% .085 207.66;
+    --cool-ifrit-300: 72.01% .178 11.8;
+    --cool-ifrit-600: 49.18% .143 16.18;
+    --cool-phoenix-300: 72.82% .166 39.4;
+    --cool-phoenix-600: 49.02% .107 45.28;
+    --cool-garuda-300: 69.92% .166 144.58;
+    --cool-garuda-600: 45.93% .133 145.32;
+    --cool-astra-0: 100% 0 0;
+    --cool-astra-200: 98.09% .003 228.78;
+    --cool-astra-300: 95.99% .003 228.79;
+    --cool-astra-400: 93.91% .003 247.86;
+    --cool-astra-700: 88.16% .005 258.33;
+    --cool-astra-1000: 29.92% .025 284.78;
+    --cool-astra-2000: 22.82% .047 83.09;
+    --cool-umbra-0: 0% 0 0;
+    --cool-umbra-100: 18.81% .006 285.81;
+    --cool-umbra-200: 20.59% .006 285.87;
+    --cool-umbra-300: 22.77% .006 285.93;
+    --cool-umbra-400: 24.9% .006 285.99;
+    --cool-umbra-1000: 88.43% .01 286.2;
+    --neutral-carbuncle-0: 68.25% .072 206.25;
+    --neutral-carbuncle-500: 55.25% .085 207.66;
+    --neutral-ifrit-300: 72.01% .178 11.8;
+    --neutral-ifrit-600: 49.18% .143 16.18;
+    --neutral-phoenix-300: 72.82% .166 39.4;
+    --neutral-phoenix-600: 49.02% .107 45.28;
+    --neutral-garuda-300: 69.92% .166 144.58;
+    --neutral-garuda-600: 45.93% .133 145.32;
+    --neutral-astra-0: 100% 0 0;
+    --neutral-astra-100: 99.4% 0 0;
+    --neutral-astra-200: 98.81% 0 0;
+    --neutral-astra-300: 96.72% 0 0;
+    --neutral-astra-400: 94.61% 0 0;
+    --neutral-astra-700: 88.53% 0 0;
+    --neutral-astra-1000: 26.86% 0 0;
+    --neutral-astra-2000: 22.82% .047 83.09;
+    --neutral-umbra-0: 0% 0 0;
+    --neutral-umbra-100: 18.67% 0 0;
+    --neutral-umbra-200: 20.46% 0 0;
+    --neutral-umbra-300: 22.64% 0 0;
+    --neutral-umbra-400: 24.78% 0 0;
+    --neutral-umbra-1000: 94.61% 0 0;
+    --warm-carbuncle-0: 68.25% .072 206.25;
+    --warm-carbuncle-500: 55.25% .085 207.66;
+    --warm-ifrit-300: 72.01% .178 11.8;
+    --warm-ifrit-600: 49.18% .143 16.18;
+    --warm-phoenix-300: 72.82% .166 39.4;
+    --warm-phoenix-600: 49.02% .107 45.28;
+    --warm-garuda-300: 69.92% .166 144.58;
+    --warm-garuda-600: 45.93% .133 145.32;
+    --warm-astra-0: 100% 0 0;
+    --warm-astra-100: 98.93% .003 48.72;
+    --warm-astra-200: 97.98% .005 78.3;
+    --warm-astra-300: 95.63% .006 75.41;
+    --warm-astra-400: 93.5% .007 80.72;
+    --warm-astra-700: 87.11% .011 81.79;
+    --warm-astra-1000: 26.42% .013 93.9;
+    --warm-astra-2000: 22.82% .047 83.09;
+    --warm-umbra-0: 0% 0 0;
+    --warm-umbra-100: 20.09% .003 67.68;
+    --warm-umbra-200: 23.15% .002 67.7;
+    --warm-umbra-300: 25.68% .002 67.72;
+    --warm-umbra-400: 28.16% .002 67.73;
+    --warm-umbra-1000: 87.35% .002 67.8;
+    --bg-000: 60 2.1% 18.4%;
+    --bg-100: 21.67% .002 197.04;
+    --bg-200: 30 3.3% 11.8%;
+    --bg-300: 60 2.6% 7.6%;
+    --bg-400: 0 0% 0%;
+    --bg-500: 0 0% 0%;
+
+    --background-subtler-color: var(--dark-background-subtler-color);
+    --dark-background-subtler-color: var(--warm-umbra-1000) / .035;
+    
+    --dark-background-subtle-color: var(--warm-umbra-1000) / .14;
+    --background-subtle-color: var(--dark-background-subtle-color);
+
+    --dark-background-base-color: var(--warm-umbra-100);
+    --background-base-color: var(--dark-background-base-color);
+
+    --dark-offset-color: var(--warm-umbra-1000) / .07;
+    --offset-color: var(--dark-offset-color);
+    --offset-color-merge: var(--dark-offset-color);
+
+    --foreground-quiet-color: var(--dark-foreground-quiet-color);
+    --dark-foreground-color: var(--pale-yellow-300);
+    --dark-foreground-quiet-color: var(--dark-foreground-color) / .55;
+
+    --foreground-quiter-color: var(--dark-foreground-quiter-clr);
+    --dark-foreground-quiter-clr: var(--warm-umbra-1000) / .4;
+
+    --dark-foreground-color: var(--warm-umbra-1000);
+    --foreground-color: var(--dark-foreground-color);
+
+    --dark-raised-background: var(--warm-umbra-200);
+    --raised-background: var(--dark-raised-background);
+
+    --dark-foreground-inverse-color: var(--warm-umbra-100);
+    --foreground-inverse-color: var(--dark-foreground-inverse-color);
+
+    --button-color: var(--dark-button-color);
+    --dark-button-color: var(--warm-umbra-1000);
+
+    --dark-foreground-subtlest-color: var(--warm-umbra-1000) / .07;
+    --foreground-subtlest-color: var(--dark-foreground-subtlest-color);
+
+    --dark-main-text-clr: var(--warm-umbra-1000);
+    --main-text-clr: var(--dark-main-text-clr);
+  }
+
+  /* Desktop Override - Lighter Background */
+  @media (min-width: 768px) {
+    .dark {
+      --background: 180 1.96% 10%;
+      --muted: 344.72 2.87% 12.91%;
+    }
+  }
+
+  
+}
+
+/* Global Styles */
+@layer base {
+
+  /* Global Scrollbar Styling */
+  * {
+    @apply border-border scrollbar-thin scrollbar-track-transparent scrollbar-thumb-scrollbar-bubble-token;
+  }
+
+  /* Ensure scrollbar thumb has rounded corners for a premium feel */
+  ::-webkit-scrollbar-thumb {
+    border-radius: 100px;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Claude response styling: apply the configured font stack */
+  .claude-response {
+    font-family: var(--font-claude-response);
+  }
+
+  /* Force IBM Plex Mono on ALL code elements */
+  pre,
+
+  .hljs,
+  .shiki,
+  kbd,
+  samp {
+    @apply font-mono !important;
+  }
+
+  /* Inline code */
+  code.inline-code,
+  code {
+    @apply font-mono bg-muted/50 px-1.5 py-0.5 rounded text-sm;
+    background: #EC93691a;
+    color: #ec9369;
+    border-radius: .4rem;
+  }
+}
+
+@layer utilities {
+  /* Utility to apply Claude font stack when you add `font-claude` to a container */
+  .font-claude {
+    font-family: var(--font-claude-response) !important;
+  }
+
+  .overflow-hidden-scrollable {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+
+  .overflow-hidden-scrollable::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari and Opera */
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite linear;
+  }
+
+  /* Text shimmer — sweeping highlight for in-progress labels */
+  .shimmer-text-effect {
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    background-image: linear-gradient(
+      90deg,
+      currentColor 0%,
+      currentColor 25%,
+      rgba(255,255,255,0.75) 45%,
+      rgba(255,255,255,0.95) 50%,
+      rgba(255,255,255,0.75) 55%,
+      currentColor 75%,
+      currentColor 100%
+    );
+    background-size: 400px 100%;
+    animation: text-shimmer 3.5s 1s infinite linear;
+  }
+
+  /* Dark-mode aware version using oklch quiet colour */
+  .shimmer-text-quiet {
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    background-image: linear-gradient(
+      90deg,
+      oklch(var(--foreground-quiet-color)) 0%,
+      oklch(var(--foreground-quiet-color)) 20%,
+      oklch(var(--main-text-clr)) 45%,
+      oklch(var(--main-text-clr)) 50%,
+      oklch(var(--main-text-clr)) 55%,
+      oklch(var(--foreground-quiet-color)) 80%,
+      oklch(var(--foreground-quiet-color)) 100%
+    );
+    background-size: 400px 100%;
+    animation: text-shimmer 3.5s 1s infinite linear;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-fade-out {
+    animation: fadeOut 0.5s ease-out forwards;
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-150%);
+  }
+
+  100% {
+    transform: translateX(150%);
+  }
+}
+
+@keyframes text-shimmer {
+  0%   { background-position: -400px center; }
+  100% { background-position: 400px center; }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* Shiny Text Animation */
+@theme inline {
+  @keyframes shiny-text {
+
+    0%,
+    90%,
+    100% {
+      background-position: calc(-100% - var(--shiny-width)) 0;
+    }
+
+    30%,
+    60% {
+      background-position: calc(100% + var(--shiny-width)) 0;
+    }
+  }
+}
+
+/* Speech-to-Text Mic Button Radiation Animation */
+@keyframes radiation {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.mic-active {
+  animation: radiation 1.5s infinite;
+  background-color: transparent !important;
+  color: #ef4444 !important; /* Red color for icon */
+}
